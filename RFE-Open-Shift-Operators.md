@@ -36,4 +36,4 @@ _TODO - we need to provide examples on how to use this new functionality._
 _TODO - if the new functionality includes new, or modified, SysFlow records, please provide examples._
 
 # Issue Trackers
-_TODO - links to the related GitHub issue(s) and any other external trackers._
+[https://github.com/sysflow-telemetry/sf-docs/issues/5](https://github.com/sysflow-telemetry/sf-docs/issues/5)
