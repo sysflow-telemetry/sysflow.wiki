@@ -37,3 +37,4 @@ _TODO - if the new functionality includes new, or modified, SysFlow records, ple
 
 # Issue Trackers
 [https://github.com/sysflow-telemetry/sf-docs/issues/5](https://github.com/sysflow-telemetry/sf-docs/issues/5)
+[https://github.com/sysflow-telemetry/sf-docs/issues/20](https://github.com/sysflow-telemetry/sf-docs/issues/20)
