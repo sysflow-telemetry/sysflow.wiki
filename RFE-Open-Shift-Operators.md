@@ -15,13 +15,13 @@ The roadmap to implementation includes:
 # Development Tasks
 
 sf-exporter tasks:
-- [ ] Build sf-exporter image from ubi7/python-36? image
+- [ ] Build sf-exporter image from ubi8 image
 - [ ] Certify sf-exporter image
 - [ ] Define operator for sf-exporter deployment
 - [ ] Setup new operator in OLM catalog
 
 sf-collector tasks:
-- [ ] Build sf-collector image from ubi7/ubi? image
+- [ ] Build sf-collector image from ubi8 image
 - [ ] Certify sf-collector image
 - [ ] Define operator for sf-collector deployment
 - [ ] Setup new operator in OLM catalog
