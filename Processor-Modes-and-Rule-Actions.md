@@ -3,8 +3,8 @@
 Sf-processor provides two options to control rule-driven filtering, record tagging and alert generation. The first parameter is the policy engine `mode` that is set in the processor pipeline specification. The second parameter is the rule `action` that can be set individually for each each rule.
 
 The policy file of the policy engine can contain two different types of rules:
--- Action rules allow augmenting records with additional attributes (tagging). The enrichment takes places if the current event matches condition part of the rule. Action rules can also be used for generating alerts.
--- Filter rules specify conditions for suppressing events. This means that only records will be pushed upstream that __do not match__ any filter rule. If the policy file contains both types of rules, filter rules will be evaluated first.
+-- Rules allow augmenting records with additional attributes (tagging). The enrichment takes places if the current event matches condition part of the rule. Action rules can also be used for generating alerts.
+-- Filters specify conditions for suppressing events. This means that only records will be pushed upstream that __do not match__ any filter rule. If the policy file contains both types of rules and filters, filters will be evaluated first.
   
 The policy engine mode currently allows there possible values:
 
@@ -16,24 +16,24 @@ The rule action parameters currently allows three different values `alert`, `tag
 
 ## Proposal
 
-The current implementation must be improved in two aspects:
-- Distinguish tagging behavior (enrichment of all events) from alert generation (passing on only events that match action rules). 
-- Use action parameters to override the policy engine mode for a particular rule.
-- Enable hash computation of the process executable for particular events.
+The current implementation must be improved in several aspects:
+1) Distinguish tagging behavior (enrichment of all events) from alert generation (passing on only events that match rules). 
+2) Use action parameters to override the policy engine mode for a particular rule.
+3) Enable hash computation of the process executable for particular events.
 
 ### Policy engine modes
 
-`Bypass` mode will by dropped and replaced by a new plugin that directly connects the sysflowreader with an exporter. In this case is is not necessary anymore to specify a policy  engine. The following modes will be offered
+`Bypass` mode will by dropped and replaced by a new plugin that directly connects the sysflowreader with an exporter. In this case is is not necessary anymore to specify a policy  engine. The following modes will be supported
 
 | Mode | Description |
 |------|-------------|
-| `tag` (default) |  Apply filter and action rules. Enrich (tag) events that match the condition of an action rule with the rule's  `tags` attribute. Pass one all other events unchanged |
-| `alert` | Apply filter and action rules. Full enrichment of events that match the condition of an action rule with tags, policy name and description, and severity. Suppress all other events. |
-| `filter` | Apply only filter rules and ignore action rules. |
+| `tag` (default) |  Apply filters and rules. Enrich (tag) events that match the condition of an action rule with the rule's  `tags` attribute. Pass one all other events unchanged |
+| `alert` | Apply filters and rules. Full enrichment of events that match the condition of an action rule with tags, policy name and description, and severity. Suppress all other events. |
+| `filter` | Apply only filters and ignore rules. |
 
 ### Rule actions
 
-Action values specified for a particular action rule will take precedence over the general policy engine mode. The are only two allowed mutually exclusive values, `tag` or` alert`.
+Action values specified for a particular rule will take precedence over the general policy engine mode. The are only two allowed mutually exclusive values, `tag` or` alert`.
 
 | Action value | Description |
 |------|-------------|
