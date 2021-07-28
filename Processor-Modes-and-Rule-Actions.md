@@ -3,8 +3,8 @@
 Sf-processor provides two options to control rule-driven filtering, record tagging and alert generation. The first parameter is the policy engine `mode` that is set in the processor pipeline specification. The second parameter is the rule `action` that can be set individually for each each rule.
 
 The policy file of the policy engine can contain two different types of rules:
--- Rules allow augmenting records with additional attributes (tagging). The enrichment takes places if the current event matches condition part of the rule. Action rules can also be used for generating alerts.
--- Filters specify conditions for suppressing events. This means that only records will be pushed upstream that __do not match__ any filter rule. If the policy file contains both types of rules and filters, filters will be evaluated first.
+- Rules allow augmenting records with additional attributes (tagging). The enrichment takes places if the current event matches condition part of the rule. Action rules can also be used for generating alerts.
+- Filters specify conditions for suppressing events. This means that only records will be pushed upstream that __do not match__ any filter rule. If the policy file contains both types of rules and filters, filters will be evaluated first.
   
 The policy engine mode currently allows there possible values:
 
