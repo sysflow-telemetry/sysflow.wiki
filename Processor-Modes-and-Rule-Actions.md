@@ -18,7 +18,7 @@ The rule action parameters currently allows three different values `alert`, `tag
 
 The current implementation must be improved in two aspects:
 - Distinguish tagging behavior (enrichment of all events) from alert generation (passing on only events that match action rules). 
-- Use action parameters to overrule the policy engine mode for a particular rule.
+- Use action parameters to override the policy engine mode for a particular rule.
 - Enable hash computation of the process executable for particular events.
 
 ### Policy engine modes
@@ -27,29 +27,24 @@ The current implementation must be improved in two aspects:
 
 | Mode | Description |
 |------|-------------|
-| `tag` (default) |  Apply filter and action rules. Enrich (tag) events that match the condition of an action rule with tags, policy name and description. Pass one all other events unchanged |
-| `alert` | Apply filter and action rules. Enrich (tag) events that match the condition of an action rule with tags, policy name and description, and severity. Suppress all other events. |
+| `tag` (default) |  Apply filter and action rules. Enrich (tag) events that match the condition of an action rule with the rule's  `tags` attribute. Pass one all other events unchanged |
+| `alert` | Apply filter and action rules. Full enrichment of events that match the condition of an action rule with tags, policy name and description, and severity. Suppress all other events. |
 | `filter` | Apply only filter rules and ignore action rules. |
- 
-### Run action values
 
-Action values specified for a particular action rule will take precedence over the general policy engine mode. There will be only two possible values `tag` and `alert` which are mutually exclusive.
+### Rule actions
+
+Action values specified for a particular action rule will take precedence over the general policy engine mode. The are only two allowed mutually exclusive values, `tag` or` alert`.
 
 | Action value | Description |
 |------|-------------|
-| `tag` (default) |  Enrich (tag) matching events with tags, policy name and description |
-| `alert` | Enrich (tag) matching events tags, policy name and description, and severity. Suppress all other events. |
+| `tag` (default) | Enrich matching events with policy tags. |
+| `alert` | Full enrichment of matching events with policy tags, name, description, and severity.
 
-## Hashes
+The rule's `severity` parameter is only used if either the rule action is `alert`, or the policy engine is in `alert` mode and the rule does not override.
 
-Sysflow can compute hash values of the process executable of the current event. This functionality is orthogonal to the action value and can be requested by specifying an additional rule parameter `hash` in an action rule. Hashes will only be computed for matching events. The value must be a list of the requested hash algorithms. 
+### Hashes
 
-| Hash value | Description |
-|------|-------------|
-| `md5` | Compute the md5 hash of the process executable and add the value as an md5 hash attribute |
-| `sha1` | Compute the sha-1 hash of the process executable and add the value as an sha1 hash attribute |
-
-
+Sysflow can compute hash values of the process executable of the current event using different algorithms. This feature is orthogonal to the enrichment value specified by the rule's action. Hash computation is enabled by adding a `hash` parameter to a rule. The requested hashes can be specified as a list of hash algorithms such as `md5` or `sha1`. 
 
 
 
