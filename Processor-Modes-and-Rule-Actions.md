@@ -27,7 +27,7 @@ The current implementation must be improved in several aspects:
 
 | Mode | Description |
 |------|-------------|
-| `tag` (default) |  Apply filters and rules. Enrich (tag) events that match the condition of an action rule with the rule's  `tags` attribute. Pass one all other events unchanged |
+| `tag` (default) |  Apply filters and rules. Enrich (tag) events that match the condition of an action rule with the rule's  `tags` attribute. Pass on all other events unchanged |
 | `alert` | Apply filters and rules. Full enrichment of events that match the condition of an action rule with tags, policy name and description, and severity. Suppress all other events. |
 | `filter` | Apply only filters and ignore rules. |
 
