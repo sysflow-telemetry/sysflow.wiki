@@ -10,5 +10,9 @@
 	[the github issue tracker](https://github.com/sysflow-telemetry/sf-docs/issues)
 
 -	**Template for RFEs**:  
-	[Template RFE](https://github.com/sysflow-telemetry/sf-docs/wiki/Template-RFE)
+	[Template RFE](https://github.com/sysflow-telemetry/sysflow/wiki/Template-RFE)
+
+-	**Community meetings**:  
+	[Minutes](https://github.com/sysflow-telemetry/sysflow/wiki/Community-Meetings)
+
 
