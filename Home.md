@@ -13,6 +13,6 @@
 	[Template RFE](https://github.com/sysflow-telemetry/sysflow/wiki/Template-RFE)
 
 -	**Community meetings**:  
-	[Minutes](https://github.com/sysflow-telemetry/sysflow/wiki/Community-Meetings)
+	[Minutes](https://github.com/sysflow-telemetry/sysflow/discussions/categories/community-meetings)
 
 
